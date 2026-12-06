@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Александр Иваньшин — специалист по информационной безопасности</title>
+<meta name="description" content="Специалист по ИБ: DLP, SIEM, NGFW, комплексная защита информации. Москва.">
+<style>
+:root{
+  --bg:#0b0b0d; --bg2:#111114; --line:#26262b; --txt:#e8e8ea; --dim:#9a9aa2;
+  --accent:#ff4530; --ok:#3ddc84; --warn:#ffb020; --mono:'JetBrains Mono','IBM Plex Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--txt);text-decoration:none;border-bottom:1px solid var(--accent)}
+a:hover{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:10;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-id{font-family:var(--mono);font-size:13px;color:var(--dim)}
+.nav-id b{color:var(--txt)}
+.badge{font-family:var(--mono);font-size:11px;padding:3px 10px;border:1px solid var(--ok);color:var(--ok);border-radius:3px;margin-left:10px}
+.nav-links{display:flex;gap:22px;font-family:var(--mono);font-size:13px}
+.nav-links a{border:none;color:var(--dim)}
+.nav-links a:hover{color:var(--accent)}
+
+/* HERO */
+header{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.2;font-weight:700;max-width:820px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--dim);max-width:640px;margin:18px 0 28px;font-size:17px}
+.btn{display:inline-block;font-family:var(--mono);font-size:14px;padding:12px 22px;margin-right:12px;margin-top:6px;border:1px solid var(--accent);color:var(--accent);border-radius:3px;transition:.15s}
+.btn:hover{background:var(--accent);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--txt)}
+.btn.ghost:hover{background:var(--bg2);color:var(--txt)}
+.term{margin-top:44px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;max-width:560px;padding:14px 18px;font-family:var(--mono);font-size:13.5px;line-height:1.9}
+.term .p{color:var(--accent)}
+.term .c{color:var(--dim)}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* SECTIONS */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:28px}
+
+/* ABOUT */
+.about p{max-width:720px;margin-bottom:14px}
+.about b{color:var(--txt)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 40px}
+.tag{font-family:var(--mono);font-size:13px;padding:6px 14px;border:1px solid var(--line);border-radius:3px;color:var(--dim)}
+.tag:hover{border-color:var(--accent);color:var(--txt)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--bg);padding:26px}
+.stat .n{font-family:var(--mono);font-size:38px;color:var(--accent);font-weight:600}
+.stat .l{color:var(--dim);font-size:14px;margin-top:4px}
+
+/* TIMELINE */
+.tl{border-left:1px solid var(--line);padding-left:28px}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-33px;top:8px;width:9px;height:9px;background:var(--accent);border-radius:50%}
+.tl-date{font-family:var(--mono);font-size:12.5px;color:var(--dim);letter-spacing:.05em}
+.tl-item h3{font-size:18px;margin:6px 0 8px}
+.tl-item h3 span{color:var(--dim);font-weight:400}
+.tl-item p{color:var(--dim);max-width:640px;font-size:15px}
+
+/* CERTS */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.cert{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:20px;transition:.15s}
+.cert:hover{border-color:var(--accent)}
+.cert .vendor{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.cert h3{font-size:15.5px;font-weight:600;margin:8px 0 12px;line-height:1.45}
+.cert .meta{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.st{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:2px 8px;border-radius:3px;margin-bottom:10px}
+.st.actual{border:1px solid var(--ok);color:var(--ok)}
+.st.expired{border:1px solid #555;color:#777}
+.st.course{border:1px solid var(--warn);color:var(--warn)}
+
+/* FORM */
+.feedback{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+@media(max-width:800px){.feedback{grid-template-columns:1fr}}
+.f-note{color:var(--dim);font-size:15px}
+.f-note .alt{margin-top:20px;font-size:14px}
+label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:20px 0 8px}
+input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:4px;color:var(--txt);padding:13px 15px;font:15px/1.5 inherit;transition:.15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' stroke='%23ff5c3d' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 15px center;padding-right:40px}
+select:hover{border-color:var(--accent)}
+select option{background:#141414;color:#eaeaea}
+textarea{min-height:130px;resize:vertical}
+.hp{position:absolute;left:-9999px;opacity:0}
+.f-status{font-family:var(--mono);font-size:13.5px;margin-top:16px;min-height:20px}
+.f-status.ok{color:var(--ok)}
+.f-status.err{color:var(--accent)}
+.f-status.wait{color:var(--dim)}
+button.send{cursor:pointer;font-family:var(--mono);font-size:14px;padding:13px 26px;margin-top:22px;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:3px;transition:.15s}
+button.send:hover{background:#ff5c48}
+button.send:disabled{opacity:.5;cursor:wait}
+
+/* FOOTER */
+footer{padding:48px 0 56px}
+.f-links{display:flex;flex-wrap:wrap;gap:26px;font-family:var(--mono);font-size:13.5px}
+.f-links a{border:none;color:var(--dim)}
+.f-links a:hover{color:var(--accent)}
+.copy{color:#555;font-family:var(--mono);font-size:12.5px;margin-top:22px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="nav-id"><b>a.ivanyshin</b><span class="badge">available for projects</span></div>
+    <div class="nav-links">
+      <a href="#about">о себе</a>
+      <a href="#achievements">достижения</a>
+      <a href="#certs">сертификаты</a>
+      <a href="#feedback">связаться</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1>Александр Иваньшин. <em>Информационная безопасность</em> — это то, что я делаю хорошо.</h1>
+    <p class="lead">Специалист по ИБ: DLP- и SIEM-системы, межсетевые экраны, комплексная защита информации. Настраиваю средства защиты, интегрирую их со сторонними системами и обучаю работе с ними.</p>
+    <a class="btn" href="#feedback">Связаться со мной</a>
+    <a class="btn ghost" href="#certs">Сертификаты →</a>
+
+    <div class="term">
+      <div><span class="p">$</span> whoami</div>
+      <div class="c">&gt; Александр Иваньшин</div>
+      <div class="c">&gt; role:      специалист по информационной безопасности</div>
+      <div class="c">&gt; location:  Москва</div>
+      <div class="c">&gt; status:    available for projects</div>
+      <div><span class="p">$</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="kicker">01 // О себе</div>
+    <h2>Кто я такой</h2>
+    <p><b>Пять с лишним лет в информационной безопасности.</b> Устанавливаю и настраиваю DLP-системы (InfoWatch Traffic Monitor, SearchInform), SIEM (KOMRAD, Rusiem, MaxPatrol, R-Vision SIEM), антивирусное ПО (Dr.Web, Kaspersky) и межсетевые экраны (Ideco NGFW). Сейчас — лаборант-исследователь в РЭУ им. Г.В. Плеханова, где занимаюсь построением комплексной системы защиты информации.</p>
+    <p><b>От настройки — к интеграции и преподаванию.</b> Работал с интеграцией сторонних систем через PublicAPI InfoWatch Traffic Monitor, имею сертификат инструктора Ideco NGFW UNIVERSITY с правом проводить обучение. Закончил бакалавриат РЭУ им. Г.В. Плеханова («Информационная безопасность»), владею английским и немецким на уровне B2.</p>
+    <div class="tags">
+      <span class="tag">DLP</span><span class="tag">SIEM</span><span class="tag">NGFW</span><span class="tag">Linux</span><span class="tag">Wireshark</span><span class="tag">SQL</span><span class="tag">Git</span><span class="tag">Snort</span><span class="tag">IDS/IPS</span><span class="tag">HTTPS</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">5+</div><div class="l">лет опыта в ИБ</div></div>
+      <div class="stat"><div class="n">15</div><div class="l">сертификатов и курсов</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">языка: русский, English B2, Deutsch B2</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <div class="kicker">02 // Достижения</div>
+    <h2>Что я сделал</h2>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">Декабрь 2023 — настоящее время</div>
+        <h3>Лаборант-исследователь <span>· РЭУ им. Г.В. Плеханова</span></h3>
+        <p>Установка и настройка DLP-систем (InfoWatch Traffic Monitor, SearchInform), SIEM (KOMRAD, Rusiem, MaxPatrol, R-Vision SIEM), антивирусного ПО (Dr.Web, Kaspersky) и межсетевых экранов (Ideco NGFW). Построение комплексной системы защиты информации.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Ноябрь 2021 — Июль 2023</div>
+        <h3>Специалист 2 категории <span>· Такском</span></h3>
+        <p>Техническая поддержка клиентов организации в ИТ-интеграции и автоматизации бизнес-процессов: разбор обращений, диагностика проблем, помощь с настройкой решений.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Февраль 2021 — Апрель 2021</div>
+        <h3>Техник по защите информации <span>· НПП СВК</span></h3>
+        <p>Выявление и исправление ошибок в базе данных ИМС, маркировка специальных защитных знаков ФСБ.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Декабрь 2019 — Февраль 2020</div>
+        <h3>Оператор ЭВМ <span>· АО «Корпорация "КОМЕТА"»</span></h3>
+        <p>Создание, удаление, редактирование, сохранение и анализ баз данных на основе IMBASE.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="kicker">03 // Сертификаты</div>
+    <h2>Подтверждённая экспертиза</h2>
+    <div class="cert-grid">
+
+      <div class="cert"><div class="vendor">R-Vision</div><h3>R-Vision SIEM — эксплуатация: конфигурирование бизнес-функций</h3><div class="meta">№ 0036-2026</div></div>
+      <div class="cert"><div class="vendor">R-Vision</div><h3>R-Vision SOAR и TIP в составе SOC — эксплуатация (конфигурирование бизнес-функций)</h3><div class="meta">№ 0037-2026</div></div>
+      <div class="cert"><div class="vendor">InfoWatch</div><h3>Интеграция со сторонними системами: PublicAPI InfoWatch Traffic Monitor</h3><div class="meta">№ 4524</div></div>
+      <div class="cert"><div class="vendor">InfoWatch</div><h3>(level 1) Установка и настройка InfoWatch Traffic Monitor</h3><div class="meta">№ 3382</div></div>
+      <div class="cert"><div class="vendor">UserGate</div><h3>Администрирование межсетевых экранов UserGate 6 (академическая программа UG EP)</h3><div class="meta">№ UGA-UG.NGFW60.EPT-2617</div></div>
+      <div class="cert"><div class="vendor">Security Vision</div><h3>Установка и настройка Security Vision 5: модули «Управление активами» и «Управление инцидентами»</h3><div class="meta">№ PS-2025-S-0279</div></div>
+      <div class="cert"><div class="vendor">Айдеко</div><h3>Ideco NGFW UNIVERSITY — сертификат инструктора (право обучения в РЭУ им. Плеханова)</h3><div class="meta">№ 18</div></div>
+      <div class="cert"><div class="vendor">InfoWatch</div><h3>Специалист по использованию и администрированию InfoWatch Traffic Monitor 7</h3><div class="meta">№ LCERT-LRUATM7-1016</div></div>
+      <div class="cert"><div class="vendor">С-Терра СиЭсПи</div><h3>Защита сетевой инфраструктуры на основе продуктов С-Терра — участие в семинаре</h3><div class="meta">№ 021920-13/24</div></div>
+      <div class="cert"><div class="vendor">GreenData</div><h3>Построение бизнес-приложений на low-code платформе GreenData (40 часов)</h3><div class="meta">№ GD Basic-1488</div></div>
+      <div class="cert"><div class="vendor">Cisco</div><h3>CCNA R&S — Layer 1</h3></div>
+      <div class="cert"><div class="vendor">Cisco</div><h3>CCNA R&S — Wireless (Layer 2)</h3></div>
+      <div class="cert"><div class="vendor">Cisco</div><h3>CCNA R&S — Essentials (Layer 3)</h3></div>
+      <div class="cert"><div class="vendor">Cisco</div><h3>CCNA R&S — Transport Layer</h3></div>
+      <div class="cert"><div class="vendor">SKILLS PASSPORT</div><h3>Цифровой профиль подтверждённых профессиональных навыков</h3></div>
+
+    </div>
+  </div>
+</section>
+
+<section id="feedback">
+  <div class="wrap feedback">
+    <div>
+      <div class="kicker">04 // Обратная связь</div>
+      <h2>Обсудим вашу задачу</h2>
+      <p class="f-note">Помогаю с внедрением и настройкой DLP-, SIEM-систем и межсетевых экранов: аудит, развёртывание, интеграция по API, обучение сотрудников. Опишите задачу — предложу решение и сроки.</p>
+      <p class="f-note alt">Предпочитаете почту напрямую? Пишите на <a href="mailto:ivanshin2000@yandex.ru">ivanshin2000@yandex.ru</a> — это предпочтительный способ связи.</p>
+    </div>
+    <div>
+      <form id="contact-form" novalidate>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+        <label for="f-topic">Тема обращения</label>
+        <select id="f-topic" name="topic">
+          <option>Внедрение и настройка DLP-системы</option>
+          <option>Внедрение и настройка SIEM</option>
+          <option>Межсетевые экраны (NGFW)</option>
+          <option>Интеграция со сторонними системами (API)</option>
+          <option>Консультация по защите информации</option>
+          <option>Обучение сотрудников</option>
+          <option>Другое</option>
+        </select>
+        <label for="f-name">Ваше имя</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+        <label for="f-email">Email для ответа</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+        <label for="f-msg">Сообщение</label>
+        <textarea id="f-msg" name="message" required></textarea>
+        <button class="send" type="submit" id="f-send">Отправить сообщение</button>
+        <div class="f-status" id="f-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links">
+      <a href="mailto:ivanshin2000@yandex.ru">EMAIL</a>
+      <a href="#">TELEGRAM</a>
+      <a href="#">LINKEDIN</a>
+      <a href="#">GITHUB</a>
+    </div>
+    <div class="copy">© 2026 Александр Иваньшин</div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// НАСТРОЙКА ФОРМЫ ОБРАТНОЙ СВЯЗИ
+// Сейчас форма отправляет сообщения через Formspree — они приходят
+// на ivanshin2000@yandex.ru. Если очистить адрес в кавычках ниже,
+// форма переключится в запасной режим mailto (открытие почтового клиента).
+const FORM_ENDPOINT = "https://formspree.io/f/mzegbgwg";
+
+const form    = document.getElementById('contact-form');
+const status  = document.getElementById('f-status');
+const sendBtn = document.getElementById('f-send');
+
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  if (form.querySelector('.hp').value) return; // honeypot: боты заполняют все поля
+
+  const name    = form.name.value.trim();
+  const email   = form.email.value.trim();
+  const message = form.message.value.trim();
+
+  status.className = 'f-status';
+
+  if (!name || !email || !message){
+    status.classList.add('err');
+    status.textContent = 'err: заполните все поля';
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    status.classList.add('err');
+    status.textContent = 'err: похоже, email указан с ошибкой';
+    return;
+  }
+
+  if (FORM_ENDPOINT){
+    // Асинхронная отправка через Formspree
+    sendBtn.disabled = true;
+    status.classList.add('wait');
+    status.textContent = 'отправка...';
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
+      body: JSON.stringify({name, email, message, _replyto: email})
+    }).then(function(res){
+      if (res.ok){
+        status.className = 'f-status ok';
+        status.textContent = 'ok: сообщение отправлено, я отвечу на ' + email;
+        form.reset();
+      } else {
+        return res.json().then(function(d){
+          throw new Error(d.errors && d.errors.length ? d.errors[0].message : res.status);
+        });
+      }
+    }).catch(function(err){
+      status.className = 'f-status err';
+      status.textContent = 'err: не удалось отправить (' + err.message + '). Напишите напрямую на почту.';
+    }).finally(function(){
+      sendBtn.disabled = false;
+    });
+  } else {
+    // Fallback: mailto — открывает почтовый клиент с готовым письмом
+    const subject = encodeURIComponent('Портфолио: сообщение от ' + name);
+    const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+    window.location.href = 'mailto:ivanshin2000@yandex.ru?subject=' + subject + '&body=' + body;
+    status.className = 'f-status ok';
+    status.textContent = 'ok: письмо подготовлено в вашем почтовом клиенте';
+    form.reset();
+  }
+});
+</script>
+
+</body>
+</html>
